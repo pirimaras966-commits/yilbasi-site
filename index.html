@@ -337,6 +337,32 @@ function celebrate() {
     "🎉🎉 MUTLU YILLAR 2027! 🎉🎉";
 }
 </script>
+<div style="margin:20px">
+  <button id="musicButton" onclick="toggleMusic()">
+    🎵 Müziği Başlat
+  </button>
+</div>
 
+<audio id="newYearMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function toggleMusic() {
+  const music = document.getElementById("newYearMusic");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "⏸ Müziği Durdur";
+    }).catch(() => {
+      button.textContent = "Müzik başlatılamadı";
+    });
+  } else {
+    music.pause();
+    button.textContent = "🎵 Müziği Başlat";
+  }
+}
+</script>
 </body>
 </html>
