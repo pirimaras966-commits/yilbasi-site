@@ -263,7 +263,59 @@ footer {
   <button onclick="newWish()">✨ Yılbaşı Dileği</button>
   <button onclick="celebrate()">🎉 Kutla!</button>
 </div>
+<section class="wish-box">
+  <h2>✨ 2027 İçin Dileğini Yaz ✨</h2>
+  <p>Yeni yıldan ne diliyorsun?</p>
 
+  <input
+    id="wishInput"
+    type="text"
+    maxlength="120"
+    placeholder="Dileğini buraya yaz..."
+  >
+
+  <button onclick="addWish()">Dileğimi Gönder 🎁</button>
+
+  <div id="wishList"></div>
+</section>
+
+<style>
+.wish-box {
+  width: 90%;
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
+  border: 2px solid gold;
+  border-radius: 20px;
+  background: #ffffff15;
+}
+
+.wish-box h2 {
+  color: #ffdf70;
+  margin-bottom: 15px;
+}
+
+.wish-box input {
+  width: 100%;
+  padding: 14px;
+  margin: 18px 0;
+  border-radius: 12px;
+  border: 2px solid gold;
+  font-size: 16px;
+}
+
+#wishList {
+  margin-top: 20px;
+}
+
+.wish-item {
+  background: #075e36;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+</style>
 <footer>
   ❄️ Mutlu Yıllar! 2027 ❄️
   <p>Yeni yıl sana mutluluk ve başarı getirsin.</p>
@@ -362,7 +414,40 @@ function toggleMusic() {
     music.pause();
     button.textContent = "🎵 Müziği Başlat";
   }
+}function addWish() {
+  const input = document.getElementById("wishInput");
+  const wish = input.value.trim();
+
+  if (!wish) {
+    alert("Önce bir dilek yazmalısın!");
+    return;
+  }
+
+  const item = document.createElement("div");
+  item.className = "wish-item";
+  item.textContent = "🎄 " + wish;
+
+  document.getElementById("wishList").prepend(item);
+
+  const saved = JSON.parse(localStorage.getItem("yilbasiDilekleri") || "[]");
+  saved.unshift(wish);
+  localStorage.setItem("yilbasiDilekleri", JSON.stringify(saved));
+
+  input.value = "";
 }
+
+function loadWishes() {
+  const saved = JSON.parse(localStorage.getItem("yilbasiDilekleri") || "[]");
+
+  saved.forEach(wish => {
+    const item = document.createElement("div");
+    item.className = "wish-item";
+    item.textContent = "🎄 " + wish;
+    document.getElementById("wishList").appendChild(item);
+  });
+}
+
+loadWishes();
 </script>
 </body>
 </html>
